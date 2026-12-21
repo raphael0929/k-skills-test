@@ -1,88 +1,111 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>카카오맵 바로가기 🗺️</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<title>여의도역 반경 500m 카페 5곳</title>
 <style>
-  :root { --pink:#ffb3c7; --yellow:#ffe48a; --mint:#a8e6cf; --sky:#a9d6ff; --ink:#5a4a5e; --cream:#fff8f0; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh;
-    font-family: "Jua", "Malgun Gothic", sans-serif; color: var(--ink);
-    background:
-      radial-gradient(circle at 10% 15%, #e4f6ee 0 100px, transparent 101px),
-      radial-gradient(circle at 90% 85%, #ffe9f0 0 130px, transparent 131px),
-      var(--cream);
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 56px; text-align: center; }
-  .emoji { font-size: 72px; display: inline-block; animation: bob 1.8s ease-in-out infinite; }
-  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-  h1 { margin: 6px 0; font-size: clamp(30px, 6vw, 46px); color: #ff7aa2; text-shadow: 3px 3px 0 var(--yellow); }
-  p.sub { margin: 0 0 24px; }
-  form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  input {
-    font-family: inherit; font-size: 18px; padding: 12px 20px; width: min(360px, 100%);
-    border: 3px solid var(--sky); border-radius: 999px; outline: none; color: var(--ink);
-  }
-  input:focus { border-color: #5aa9ff; }
-  button, a.btn {
-    font-family: inherit; font-size: 18px; padding: 12px 24px; cursor: pointer;
-    color: var(--ink); text-decoration: none; display: inline-block;
-    background: var(--pink); border: 3px solid #ff7aa2; border-radius: 999px; box-shadow: 0 5px 0 #ff7aa2;
-  }
-  button:active, a.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #ff7aa2; }
-  h2 { margin: 34px 0 12px; font-size: 20px; }
-  .chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .chip {
-    font-family: inherit; font-size: 16px; padding: 8px 18px;
-    background: #fff; border: 3px solid var(--mint); border-radius: 999px; box-shadow: 0 4px 0 var(--mint);
-  }
-  .note { margin-top: 36px; font-size: 14px; opacity: .8; line-height: 1.6; }
-  .back { margin-top: 28px; }
+  body { font-family: system-ui, "Malgun Gothic", sans-serif; margin: 0; color: #222; }
+  header { padding: 14px 20px; background: #fee500; font-weight: 700; }
+  #map { width: 100%; height: 480px; }
+  .wrap { padding: 16px 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+  th { background: #f6f6f6; }
+  .note { color: #666; font-size: 12px; margin-top: 10px; }
+  .label { padding: 2px 6px; background: #fff; border: 1px solid #333; border-radius: 4px; font-size: 12px; white-space: nowrap; }
+  /* 카카오 로드뷰 커스텀오버레이 샘플 스타일 */
+  .overlay_info {border-radius: 6px; margin-bottom: 12px; float:left; position: relative; border: 0; box-shadow: 0px 1px 2px #888; background-color:#fff;}
+  .overlay_info a {display: block; background: #d95050 url(https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/arrow_white.png) no-repeat right 14px center; text-decoration: none; color: #fff; padding:12px 36px 12px 14px; font-size: 14px; border-radius: 6px 6px 0 0}
+  .overlay_info a strong {background:url(https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/place_icon.png) no-repeat; padding-left: 27px;}
+  .overlay_info .desc {padding:14px; position: relative; min-width: 190px; height: 56px}
+  .overlay_info img {vertical-align: top;}
+  .overlay_info .address {font-size: 12px; color: #333; position: absolute; left: 80px; right: 14px; top: 24px; white-space: normal}
+  .overlay_info:after {content:''; position: absolute; margin-left: -11px; left: 50%; bottom: -12px; width: 22px; height: 12px; background:url(https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/vertex_white.png) no-repeat 0 bottom;}
+  #roadview { width: 100%; height: 360px; }
 </style>
 </head>
 <body>
+<header>여의도역 5호선 반경 500m 카페 5곳 (거리순)</header>
+<div id="map"></div>
+<div id="roadview"></div>
 <div class="wrap">
-  <div class="emoji">🗺️</div>
-  <h1>카카오맵 바로가기</h1>
-  <p class="sub">가고 싶은 곳을 적고 카카오맵에서 열어요!</p>
-
-  <form id="f">
-    <input id="q" type="text" placeholder="예) 강남역, 서울 강남구 개포동 653" autocomplete="off" required>
-    <button type="submit">찾아보기 🔍</button>
-  </form>
-
-  <h2>자주 찾는 곳 🍡</h2>
-  <div class="chips" id="chips">
-    <button class="chip" type="button" data-q="포이사거리">포이사거리</button>
-    <button class="chip" type="button" data-q="구룡사거리">구룡사거리</button>
-    <button class="chip" type="button" data-q="강남역">강남역</button>
-    <button class="chip" type="button" data-q="홍대입구역">홍대입구역</button>
-    <button class="chip" type="button" data-q="여의도역">여의도역</button>
-  </div>
-
-  <p class="note">버튼을 누르면 카카오맵 검색 결과가 새 탭에서 열려요.<br>이 페이지는 지도 데이터를 저장하지 않아요.</p>
-  <p class="back"><a class="btn" href="index.html">🏠 첫 페이지로</a></p>
+  <table>
+    <thead><tr><th>#</th><th>상호명</th><th>주소</th><th>거리</th><th>위도</th><th>경도</th><th>카카오맵</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="note">데이터: 카카오 로컬 API 조회값(2026-12-21). 기준점: 여의도역 5호선 (위도 37.5217753947299, 경도 126.924397990207).</p>
 </div>
 
 <script>
-  function openMap(q) {
-    q = (q || '').trim();
-    if (!q) return;
-    window.open('https://map.kakao.com/link/search/' + encodeURIComponent(q), '_blank', 'noopener');
-  }
-  document.getElementById('f').addEventListener('submit', function (e) {
-    e.preventDefault();
-    openMap(document.getElementById('q').value);
+const CENTER = { lat: 37.5217753947299, lng: 126.924397990207 };
+const CAFES = [
+  { name: "공차 여의도역사점",     addr: "서울 영등포구 여의나루로 지하 40", dist: 10, lat: 37.52184212098548, lng: 126.92447937111825, url: "http://place.map.kakao.com/23727278" },
+  { name: "디저트스토리",          addr: "서울 영등포구 여의나루로 지하 40", dist: 10, lat: 37.5218421245952,  lng: 126.924485027243,   url: "http://place.map.kakao.com/310590955" },
+  { name: "브루다커피 여의도역점", addr: "서울 영등포구 여의나루로 42",      dist: 40, lat: 37.52171711549266, lng: 126.92484601358028, url: "http://place.map.kakao.com/1993673492" },
+  { name: "빽다방 여의도역점",     addr: "서울 영등포구 여의나루로 42",      dist: 50, lat: 37.521454892215026, lng: 126.9247965029293, url: "http://place.map.kakao.com/374498418" },
+  { name: "사과당 여의도점",       addr: "서울 영등포구 여의나루로 42",      dist: 59, lat: 37.5214730129824,  lng: 126.924954855539,   url: "http://place.map.kakao.com/323196729" }
+];
+
+document.getElementById("rows").innerHTML = CAFES.map((c, i) =>
+  `<tr><td>${i + 1}</td><td>${c.name}</td><td>${c.addr}</td><td>${c.dist}m</td>` +
+  `<td>${c.lat}</td><td>${c.lng}</td><td><a href="${c.url}" target="_blank" rel="noopener">링크</a></td></tr>`
+).join("");
+
+function initMap() {
+  const map = new kakao.maps.Map(document.getElementById("map"), {
+    center: new kakao.maps.LatLng(CENTER.lat, CENTER.lng),
+    level: 4
   });
-  document.getElementById('chips').addEventListener('click', function (e) {
-    var b = e.target.closest('.chip');
-    if (b) openMap(b.dataset.q);
+  new kakao.maps.Circle({
+    map, center: new kakao.maps.LatLng(CENTER.lat, CENTER.lng), radius: 500,
+    strokeWeight: 2, strokeColor: "#3a7bd5", strokeOpacity: 0.7, fillColor: "#3a7bd5", fillOpacity: 0.08
   });
+  new kakao.maps.CustomOverlay({
+    map, position: new kakao.maps.LatLng(CENTER.lat, CENTER.lng), yAnchor: 2.2,
+    content: '<span class="label">여의도역 5호선</span>'
+  });
+  const rv = new kakao.maps.Roadview(document.getElementById("roadview"));
+  const rvClient = new kakao.maps.RoadviewClient();
+  let rvOverlay = null, current = null, mapOverlay = null;
+
+  const makeContent = (c, i) =>
+    '<div class="overlay_info">' +
+    `  <a href="${c.url}" target="_blank" rel="noopener"><strong>${i + 1}. ${c.name}</strong></a>` +
+    '  <div class="desc">' +
+    '    <img src="https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/place_thumb.png" alt="">' +
+    `    <span class="address">${c.addr} · ${c.dist}m</span>` +
+    '  </div></div>';
+
+  // 로드뷰가 준비/이동되면 오버레이를 올리고 시점을 오버레이 쪽으로 돌립니다
+  const placeRvOverlay = () => {
+    if (!current) return;
+    if (rvOverlay) rvOverlay.setMap(null);
+    rvOverlay = new kakao.maps.CustomOverlay({ position: current.pos, content: current.content, xAnchor: 0.5, yAnchor: 0.5 });
+    rvOverlay.setMap(rv);
+    rv.setViewpoint(rv.getProjection().viewpointFromCoords(rvOverlay.getPosition(), rvOverlay.getAltitude()));
+  };
+  kakao.maps.event.addListener(rv, "init", placeRvOverlay);
+  kakao.maps.event.addListener(rv, "panoid_changed", () => setTimeout(placeRvOverlay, 0));
+
+  const select = (c, i) => {
+    current = { pos: new kakao.maps.LatLng(c.lat, c.lng), content: makeContent(c, i) };
+    if (mapOverlay) mapOverlay.setMap(null);
+    mapOverlay = new kakao.maps.CustomOverlay({ map, position: current.pos, content: current.content, xAnchor: 0.5, yAnchor: 1.1 });
+    rvClient.getNearestPanoId(current.pos, 50, panoId => { if (panoId) rv.setPanoId(panoId, current.pos); });
+  };
+
+  CAFES.forEach((c, i) => {
+    const marker = new kakao.maps.Marker({ map, position: new kakao.maps.LatLng(c.lat, c.lng), title: c.name });
+    kakao.maps.event.addListener(marker, "click", () => select(c, i));
+  });
+  select(CAFES[0], 0);
+}
+</script>
+<script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=5675f8f4dffbfd2b726b7b6393fd2b78&autoload=false"></script>
+<script>
+  if (window.kakao && kakao.maps) kakao.maps.load(initMap);
+  else document.getElementById("map").textContent = "카카오맵 SDK를 불러오지 못했습니다. 개발자 콘솔에서 JavaScript 키와 사이트 도메인(http://localhost:5500) 등록을 확인하세요.";
 </script>
 </body>
 </html>
