@@ -81,6 +81,21 @@
   .c2 { border-color: var(--yellow); box-shadow: 0 7px 0 var(--yellow); }
   .c3 { border-color: var(--mint);   box-shadow: 0 7px 0 var(--mint); }
   .c4 { border-color: var(--sky);    box-shadow: 0 7px 0 var(--sky); }
+  .cta { text-align: center; margin-top: 40px; }
+  a.go {
+    display: inline-block;
+    font-size: 26px;
+    padding: 16px 36px;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--yellow);
+    border: 3px solid #f5b800;
+    border-radius: 999px;
+    box-shadow: 0 7px 0 #f5b800;
+    transition: transform .15s;
+  }
+  a.go:hover { transform: translateY(-3px) rotate(-1deg); }
+  a.go:active { transform: translateY(5px); box-shadow: 0 2px 0 #f5b800; }
   .counter { text-align: center; margin-top: 36px; }
   button {
     font-family: inherit;
@@ -134,6 +149,10 @@
       <h2>스킬 실험실</h2>
       <p>새 스킬을 설치하고 써보는 곳이에요.</p>
     </article>
+  </section>
+
+  <section class="cta">
+    <a class="go" href="kakaomap.html">🗺️ 카카오맵 보러 가기</a>
   </section>
 
   <section class="counter">

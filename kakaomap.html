@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카카오맵 바로가기 🗺️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root { --pink:#ffb3c7; --yellow:#ffe48a; --mint:#a8e6cf; --sky:#a9d6ff; --ink:#5a4a5e; --cream:#fff8f0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: "Jua", "Malgun Gothic", sans-serif; color: var(--ink);
+    background:
+      radial-gradient(circle at 10% 15%, #e4f6ee 0 100px, transparent 101px),
+      radial-gradient(circle at 90% 85%, #ffe9f0 0 130px, transparent 131px),
+      var(--cream);
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 56px; text-align: center; }
+  .emoji { font-size: 72px; display: inline-block; animation: bob 1.8s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  h1 { margin: 6px 0; font-size: clamp(30px, 6vw, 46px); color: #ff7aa2; text-shadow: 3px 3px 0 var(--yellow); }
+  p.sub { margin: 0 0 24px; }
+  form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  input {
+    font-family: inherit; font-size: 18px; padding: 12px 20px; width: min(360px, 100%);
+    border: 3px solid var(--sky); border-radius: 999px; outline: none; color: var(--ink);
+  }
+  input:focus { border-color: #5aa9ff; }
+  button, a.btn {
+    font-family: inherit; font-size: 18px; padding: 12px 24px; cursor: pointer;
+    color: var(--ink); text-decoration: none; display: inline-block;
+    background: var(--pink); border: 3px solid #ff7aa2; border-radius: 999px; box-shadow: 0 5px 0 #ff7aa2;
+  }
+  button:active, a.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #ff7aa2; }
+  h2 { margin: 34px 0 12px; font-size: 20px; }
+  .chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .chip {
+    font-family: inherit; font-size: 16px; padding: 8px 18px;
+    background: #fff; border: 3px solid var(--mint); border-radius: 999px; box-shadow: 0 4px 0 var(--mint);
+  }
+  .note { margin-top: 36px; font-size: 14px; opacity: .8; line-height: 1.6; }
+  .back { margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="emoji">🗺️</div>
+  <h1>카카오맵 바로가기</h1>
+  <p class="sub">가고 싶은 곳을 적고 카카오맵에서 열어요!</p>
+
+  <form id="f">
+    <input id="q" type="text" placeholder="예) 강남역, 서울 강남구 개포동 653" autocomplete="off" required>
+    <button type="submit">찾아보기 🔍</button>
+  </form>
+
+  <h2>자주 찾는 곳 🍡</h2>
+  <div class="chips" id="chips">
+    <button class="chip" type="button" data-q="포이사거리">포이사거리</button>
+    <button class="chip" type="button" data-q="구룡사거리">구룡사거리</button>
+    <button class="chip" type="button" data-q="강남역">강남역</button>
+    <button class="chip" type="button" data-q="홍대입구역">홍대입구역</button>
+    <button class="chip" type="button" data-q="여의도역">여의도역</button>
+  </div>
+
+  <p class="note">버튼을 누르면 카카오맵 검색 결과가 새 탭에서 열려요.<br>이 페이지는 지도 데이터를 저장하지 않아요.</p>
+  <p class="back"><a class="btn" href="index.html">🏠 첫 페이지로</a></p>
+</div>
+
+<script>
+  function openMap(q) {
+    q = (q || '').trim();
+    if (!q) return;
+    window.open('https://map.kakao.com/link/search/' + encodeURIComponent(q), '_blank', 'noopener');
+  }
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    openMap(document.getElementById('q').value);
+  });
+  document.getElementById('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (b) openMap(b.dataset.q);
+  });
+</script>
+</body>
+</html>
