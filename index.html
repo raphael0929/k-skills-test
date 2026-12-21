@@ -4,189 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>k-skills-test 🐣</title>
-<meta name="description" content="k-skills 스킬들을 테스트하는 귀여운 놀이터">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --pink: #ffb3c7;
-    --yellow: #ffe48a;
-    --mint: #a8e6cf;
-    --sky: #a9d6ff;
-    --ink: #5a4a5e;
-    --cream: #fff8f0;
-  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: "Jua", "Malgun Gothic", sans-serif;
-    color: var(--ink);
-    background:
-      radial-gradient(circle at 12% 18%, #ffe9f0 0 90px, transparent 91px),
-      radial-gradient(circle at 88% 12%, #e4f6ee 0 120px, transparent 121px),
-      radial-gradient(circle at 80% 85%, #e6f2ff 0 140px, transparent 141px),
-      var(--cream);
     min-height: 100vh;
-    overflow-x: hidden;
-  }
-  header { text-align: center; padding: 56px 20px 24px; }
-  .mascot {
-    font-size: 88px;
-    display: inline-block;
-    animation: bounce 1.6s ease-in-out infinite;
-    cursor: pointer;
-    user-select: none;
-  }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0) rotate(-4deg); }
-    50% { transform: translateY(-18px) rotate(4deg); }
-  }
-  h1 {
-    margin: 8px 0 4px;
-    font-size: clamp(34px, 7vw, 56px);
-    color: #ff7aa2;
-    text-shadow: 3px 3px 0 var(--yellow);
-  }
-  .tag { font-size: 18px; margin: 0; }
-  .bubble {
-    display: inline-block;
-    margin-top: 18px;
-    padding: 10px 20px;
-    background: #fff;
-    border: 3px solid var(--pink);
-    border-radius: 999px;
-    box-shadow: 0 5px 0 var(--pink);
-    min-height: 46px;
-  }
-  main { max-width: 920px; margin: 0 auto; padding: 16px 20px 56px; }
-  .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 20px;
+    place-items: center;
+    font-family: "Jua", "Malgun Gothic", sans-serif;
+    color: #5a4a5e;
+    background: #fff8f0;
   }
-  .card {
-    background: #fff;
-    border-radius: 28px;
-    padding: 22px 20px;
-    text-align: center;
-    border: 3px solid;
-    transition: transform .2s;
-  }
-  .card:hover { transform: translateY(-6px) rotate(-1.5deg); }
-  .card .emoji { font-size: 48px; }
-  .card h2 { margin: 8px 0 6px; font-size: 22px; }
-  .card p { margin: 0; font-size: 16px; line-height: 1.5; }
-  .c1 { border-color: var(--pink);   box-shadow: 0 7px 0 var(--pink); }
-  .c2 { border-color: var(--yellow); box-shadow: 0 7px 0 var(--yellow); }
-  .c3 { border-color: var(--mint);   box-shadow: 0 7px 0 var(--mint); }
-  .c4 { border-color: var(--sky);    box-shadow: 0 7px 0 var(--sky); }
-  .cta { text-align: center; margin-top: 40px; }
   a.go {
-    display: inline-block;
-    font-size: 26px;
-    padding: 16px 36px;
-    color: var(--ink);
+    font-size: 28px;
+    padding: 18px 40px;
+    color: inherit;
     text-decoration: none;
-    background: var(--yellow);
+    background: #ffe48a;
     border: 3px solid #f5b800;
     border-radius: 999px;
     box-shadow: 0 7px 0 #f5b800;
-    transition: transform .15s;
   }
-  a.go:hover { transform: translateY(-3px) rotate(-1deg); }
+  a.go:hover { transform: translateY(-3px); }
   a.go:active { transform: translateY(5px); box-shadow: 0 2px 0 #f5b800; }
-  .counter { text-align: center; margin-top: 36px; }
-  button {
-    font-family: inherit;
-    font-size: 20px;
-    padding: 12px 28px;
-    border: 3px solid #ff7aa2;
-    background: var(--pink);
-    color: var(--ink);
-    border-radius: 999px;
-    box-shadow: 0 6px 0 #ff7aa2;
-    cursor: pointer;
-  }
-  button:active { transform: translateY(4px); box-shadow: 0 2px 0 #ff7aa2; }
-  #count { font-size: 28px; color: #ff7aa2; }
-  footer { text-align: center; padding: 20px; font-size: 14px; opacity: .8; }
-  .float { position: fixed; pointer-events: none; font-size: 28px; animation: rise 1.4s ease-out forwards; }
-  @keyframes rise { to { transform: translateY(-140px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) {
-    .mascot { animation: none; }
-    .card { transition: none; }
-  }
 </style>
 </head>
 <body>
-<header>
-  <div class="mascot" id="mascot" title="눌러보세요!">🐣</div>
-  <h1>k-skills-test</h1>
-  <p class="tag">스킬들을 콕콕 테스트하는 말랑한 놀이터 ✨</p>
-  <div class="bubble" id="bubble">안녕! 나를 눌러봐 💕</div>
-</header>
-
-<main>
-  <section class="grid" aria-label="소개">
-    <article class="card c1">
-      <div class="emoji">🏠</div>
-      <h2>경매 물건 찾기</h2>
-      <p>법원경매 공고를 지역별로 살펴봐요.</p>
-    </article>
-    <article class="card c2">
-      <div class="emoji">🚇</div>
-      <h2>혼잡도 구경</h2>
-      <p>서울 곳곳이 얼마나 붐비는지 확인해요.</p>
-    </article>
-    <article class="card c3">
-      <div class="emoji">📊</div>
-      <h2>차트 만들기</h2>
-      <p>숫자를 알록달록 그래프로 바꿔요.</p>
-    </article>
-    <article class="card c4">
-      <div class="emoji">🧪</div>
-      <h2>스킬 실험실</h2>
-      <p>새 스킬을 설치하고 써보는 곳이에요.</p>
-    </article>
-  </section>
-
-  <section class="cta">
-    <a class="go" href="kakaomap.html">🗺️ 카카오맵 보러 가기</a>
-  </section>
-
-  <section class="counter">
-    <p>토닥토닥 <span id="count">0</span>번 🫶</p>
-    <button id="pat" type="button">토닥토닥 하기</button>
-  </section>
-</main>
-
-<footer>Made with 💖 · GitHub Pages</footer>
-
-<script>
-  const bubble = document.getElementById('bubble');
-  const countEl = document.getElementById('count');
-  const lines = ['오늘도 반가워요! 🌷','스킬 테스트 중이에요 🔧','간식 먹고 올게요 🍪','헤헤, 간지러워요 🐥','좋은 하루 보내세요 ☀️'];
-  const hearts = ['💖','✨','🌸','⭐','🍓'];
-  let n = 0;
-  function pop(x, y) {
-    const s = document.createElement('span');
-    s.className = 'float';
-    s.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-    s.style.left = (x - 14) + 'px';
-    s.style.top = (y - 14) + 'px';
-    document.body.appendChild(s);
-    setTimeout(() => s.remove(), 1400);
-  }
-  function pat(e) {
-    n += 1;
-    countEl.textContent = n;
-    bubble.textContent = lines[n % lines.length];
-    const r = e.currentTarget.getBoundingClientRect();
-    pop(e.clientX || r.left + r.width / 2, e.clientY || r.top);
-  }
-  document.getElementById('pat').addEventListener('click', pat);
-  document.getElementById('mascot').addEventListener('click', pat);
-</script>
+  <a class="go" href="kakaomap.html">🗺️ 카카오맵 보러 가기</a>
 </body>
 </html>
