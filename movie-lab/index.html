@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>무비랩: 오늘 볼 영화 고르기</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@500&family=Nanum+Myeongjo&family=Noto+Sans+KR:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <style>@view-transition { navigation: auto; }</style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#stage">무비랩</a>
+    <a class="pill" href="#booking">예매율 비교</a>
+  </header>
+  <nav id="nav" class="dock" aria-label="페이지 메뉴"></nav>
+  <main>
+    <section id="stage" class="stage" aria-label="예매 순위">
+      <div class="stagepin">
+        <canvas id="room" aria-hidden="true"></canvas>
+        <div class="stagewords" id="stageWords">
+          <h1>오늘 밤,<br>어느 영화 <em>볼까.</em></h1>
+          <p>지금 사람들이 가장 많이 예매한 영화입니다. 제목을 누르면 상세 정보와 예매 버튼이 있는 페이지로 이동합니다.</p>
+        </div>
+        <p class="nowshowing" id="nowShowing"></p>
+        <div class="rankcard">
+          <h2>예매 <em>순위</em></h2>
+          <p class="mono" id="rankTime"></p>
+          <ol id="rankList"></ol>
+        </div>
+      </div>
+    </section>
+    <section id="banner" class="banner" aria-label="극장 영화 소개"></section>
+    <section id="hero" class="hero" aria-label="추천 영화">
+      <div class="spill" id="spill" aria-hidden="true"></div>
+      <div class="screen" id="screen"><p class="subtitle" id="subtitle"></p></div>
+      <div class="marquee">
+        <div>
+          <h2 id="heroTitle">영화를 불러오는 중</h2>
+          <p id="heroMeta"></p>
+        </div>
+        <div class="actions" id="heroActions" hidden>
+          <button class="btn main" id="heroOpen">자세히 보기</button>
+          <button class="btn" id="heroNext">다른 영화 추천</button>
+        </div>
+      </div>
+    </section>
+    <div id="shelves" class="paper"></div>
+    <section id="booking" class="chart" aria-labelledby="bookingTitle">
+      <h2 id="bookingTitle">지금 가장 많이 예매하는 영화</h2>
+      <p>물결의 가장 높은 곳이 실제 예매율입니다. 옆으로 끌면 돌아가고, 막대나 제목을 누르면 영화 정보가 열립니다.</p>
+      <div class="bookinggrid">
+        <div>
+          <div id="bookingBox" class="chartbox"></div>
+          <button id="bookingToggle" class="btn" hidden></button>
+        </div>
+        <ol id="bookingList" class="ranking"></ol>
+      </div>
+      <p id="bookingNote" class="note" aria-live="polite"></p>
+    </section>
+    <section id="chart" class="chart" aria-labelledby="chartTitle">
+      <h2 id="chartTitle">많이 들인 영화가 많이 벌었을까</h2>
+      <p>점 하나가 영화 한 편입니다. 입체 화면은 옆으로 끌어 돌려 볼 수 있고, 점을 누르면 영화 정보가 열립니다. 금액 눈금은 한 칸마다 10배씩 커집니다.</p>
+      <div id="chartViews" class="actions"></div>
+      <div id="chartBox" class="chartbox"></div>
+      <p id="chartNote" class="note" aria-live="polite"></p>
+      <details id="chartTable"><summary>표로 보기</summary><div id="chartRows"></div></details>
+    </section>
+  </main>
+  <footer>
+    영화 정보와 이미지 제공: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>.
+    상영 시간표와 예매율 제공: <a href="https://www.kobis.or.kr" target="_blank" rel="noopener">영화진흥위원회 KOBIS</a>.
+    이 사이트는 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다.
+  </footer>
+  <dialog id="dialog" aria-labelledby="dTitle">
+    <button class="close" id="close" aria-label="닫기">✕</button>
+    <div id="detail"></div>
+  </dialog>
+  <script src="/common.js"></script>
+  <script src="/app.js"></script>
+  <script src="/room.js"></script>
+  <script src="/chart.js"></script>
+  <script src="/booking.js"></script>
+  <script src="/banner.js" defer></script>
+</body>
+</html>
